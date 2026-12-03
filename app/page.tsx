@@ -436,15 +436,14 @@ export default function Home() {
         const isDefunct = defunctWells.has(position);
         const isCC = ccWells.has(position);
         
-        // Determine sample name based on well state
-        let sampleName = '-'; // Default for empty wells
+        let sampleName = '!!null';
         if (reaction) {
           const name = reaction.sampleNameParts?.join('_') ?? reaction.name;
           sampleName = `${name}_${reaction.primer}`;
         } else if (isDefunct) {
-          sampleName = 'Defunct';
+          sampleName = '!!null';
         } else if (isCC) {
-          sampleName = 'CC';
+          sampleName = '!cc';
         }
         
         wellRows.push([
